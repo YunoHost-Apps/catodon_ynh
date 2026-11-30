@@ -1,3 +1,9 @@
 *~
 *.sw[op]
 .DS_Store
+
+# package_linter cache files
+.manifest.v2.schema.json
+.spdx_licenses
+.tests.v1.schema.json
+.apps_git_clone_cache
