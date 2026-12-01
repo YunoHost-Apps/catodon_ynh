@@ -7,7 +7,7 @@ name = "Catodon"
 description.en = "Federated social platform for communities"
 description.fr = "Plateforme sociale fédérée pour les communautés"
 
-version = "26.11.2~ynh1"
+version = "26.12.0~ynh1"
 
 maintainers = ["panosda"]
 
@@ -72,8 +72,8 @@ ram.runtime = "2G"
 [resources]
 
     [resources.sources.main]
-    url = "https://codefloe.com/catodon/catodon/archive/26.11.2.tar.gz"
-    sha256 = "3720fd93ebcf90277a443c43d8dbc4c08682a2e84d76c3a494b1c965341aea76"
+    url = "https://codefloe.com/catodon/catodon/archive/26.12.0.tar.gz"
+    sha256 = "6917858eaf1f9669b5527664180539bb5a4ed9b5a4cf75d74a2a64828e97450f"
     autoupdate.strategy = "latest_forgejo_release"
 
     # Git archives leave the tossface submodule empty; Docker updates it with
