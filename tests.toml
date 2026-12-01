@@ -7,3 +7,6 @@ test_format = 1.0
     # Catodon requires its own domain (WebFinger, host-meta, ActivityPub) and
     # its URL cannot be changed after the instance has started.
     exclude = ["change_url"]
+
+    # The commit 26.11.2 shipped from.
+    test_upgrade_from.7841c0fd471497ec465bc3335fc0782e279487ac.name = "26.11.2~ynh1"
