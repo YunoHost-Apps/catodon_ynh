@@ -1,0 +1,53 @@
+# Catodon configuration, managed by YunoHost.
+# Please use the YunoHost admin interface or edit the file directly and
+# restart the service with: yunohost service restart catodon
+
+# Final accessible URL seen by users.
+url: https://__DOMAIN__/
+
+# ONCE THE INSTANCE HAS STARTED, DO NOT CHANGE THE URL.
+
+port: __PORT__
+address: '127.0.0.1'
+
+# Password used once, on the welcome page, to create the first administrator.
+# It is ignored once that account exists.
+setupPassword: '__SETUP_PASSWORD__'
+
+# Only nginx on the same host is allowed to set X-Forwarded-For.
+trustedProxies:
+  - '127.0.0.1'
+  - '::1'
+
+db:
+  host: localhost
+  port: 5432
+  db: '__DB_NAME__'
+  user: '__DB_USER__'
+  pass: '__DB_PWD__'
+
+redis:
+  host: localhost
+  port: 6379
+  db: __REDIS_DB__
+
+# Store uploads outside the install directory, so that upgrades replacing
+# the sources cannot touch them and backups can treat them separately.
+mediaDirectory: __DATA_DIR__/files
+
+# Uploads are limited to 256 MiB by the app and by nginx.
+maxFileSize: 268435456
+
+# ffmpeg is installed by the package; without these paths Catodon disables
+# video conversion and thumbnail generation.
+mediaConversion:
+  ffmpegPath: /usr/bin/ffmpeg
+  ffprobePath: /usr/bin/ffprobe
+
+fulltextSearch:
+  provider: sqlLike
+
+id: 'aidx'
+
+signToActivityPubGet: true
+proxyRemoteFiles: true
