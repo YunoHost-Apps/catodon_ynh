@@ -21,14 +21,6 @@ Federated social platform for communities
 ## Screenshots
 ![Screenshot of Catodon](./doc/screenshots/catodon.png)
 
-## Migration status
-
-The package's install, upgrade and backup/restore paths have been tested. The
-Sharkey/Misskey → Catodon schema migration is upstream-rehearsed but has not
-yet been validated on a production-scale YunoHost instance. Take a complete
-backup and rehearse the migration on a copy before doing it on a live server.
-No guarantee is made for a migration on an untested instance.
-
 ## 📦 Developer info
 
 [![Automatic tests level](https://apps.yunohost.org/badge/cilevel/catodon)](https://ci-apps.yunohost.org/ci/apps/catodon/)
@@ -46,11 +38,6 @@ sudo yunohost app install https://github.com/YunoHost-Apps/catodon_ynh/tree/test
 sudo yunohost app upgrade catodon -u https://github.com/YunoHost-Apps/catodon_ynh/tree/testing
 ```
 
-You can also switch to the testing branch to update from testing by default (as same as for APT when you chose to use a testing repos) with this command:
-```bash
-sudo yunohost app setting catodon upgrade_channel -v testing
-```
-
 ### 📚 App packaging documentation
 
-Please see <https://doc.yunohost.org/dev/packaging/> for more information.
+Please see <https://doc.yunohost.org/packaging_apps> for more information.
