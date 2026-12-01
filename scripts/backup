@@ -41,4 +41,4 @@ ynh_psql_dump_db > db.sql
 # END OF SCRIPT
 #=================================================
 
-ynh_print_info "Backup script completed for $app."
+ynh_print_info "Backup script completed for $app. (YunoHost will then actually copy those files to the archive)."

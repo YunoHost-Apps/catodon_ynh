@@ -7,19 +7,6 @@
 source /usr/share/yunohost/helpers
 
 #=================================================
-# KEEP SHARED DEPENDENCIES INSTALLED
-#=================================================
-
-# These are shared with YunoHost itself and other apps. Without this, removing
-# the app's apt virtual package can autoremove redis-server (and try to delete
-# its system user), postgresql or ffmpeg out from under everything else.
-for pkg in redis-server postgresql postgresql-contrib ffmpeg git; do
-    if dpkg -s "$pkg" >/dev/null 2>&1; then
-        apt-mark manual "$pkg" >/dev/null
-    fi
-done
-
-#=================================================
 # REMOVE SYSTEM CONFIGURATIONS
 #=================================================
 ynh_script_progression "Removing system configurations related to $app..."

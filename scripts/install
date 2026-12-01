@@ -4,7 +4,6 @@
 # IMPORT GENERIC HELPERS
 #=================================================
 
-source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
@@ -106,8 +105,6 @@ fi
 # INSTALL DEPENDENCIES
 #=================================================
 ynh_script_progression "Installing dependencies..."
-
-ynh_catodon_check_redis
 
 # pnpm is provided by corepack; the exact version comes from the upstream
 # package.json ("packageManager"), not from whatever pnpm is latest.

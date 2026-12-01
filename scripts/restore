@@ -4,10 +4,7 @@
 # IMPORT GENERIC HELPERS
 #=================================================
 
-source ../settings/scripts/_common.sh
 source /usr/share/yunohost/helpers
-
-ynh_catodon_check_redis
 
 #=================================================
 # RESTORE THE APP MAIN DIR

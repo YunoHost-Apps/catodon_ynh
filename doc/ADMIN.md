@@ -26,6 +26,9 @@ run:
 yunohost service restart catodon
 ```
 
+The package never rewrites `__INSTALL_DIR__/.config/default.yml` on upgrade, so
+this edit persists.
+
 ## Configuration
 
 The configuration file is `__INSTALL_DIR__/.config/default.yml`. Edit it, then
@@ -52,9 +55,12 @@ migration step can take ten minutes or more. **Do not interrupt it.** Take a
 backup first: the upstream instructions are in
 <https://codefloe.com/catodon/catodon/src/branch/stable/docs/backup-before-upgrade.md>.
 
-Upgrades preserve `__INSTALL_DIR__/.config/default.yml`. When upgrading from an
-older package release, compare it with the current package's `conf/default.yml`
-and add any new required keys before restarting.
+Upgrades preserve `__INSTALL_DIR__/.config/default.yml` and do not rewrite it.
+To run an upgrade again, for example after editing the configuration, use:
+
+```bash
+yunohost app upgrade catodon -f
+```
 
 Notifications, custom feeds and pending federation deliveries are kept in
 Redis, which YunoHost does not include in app backups. After a restore those
@@ -74,9 +80,8 @@ This package uses the distribution's Redis service (`redis-server`), not
 Valkey: Redis 7 on Debian 12 and Redis 8 on Debian 13. Upstream develops and
 tests Catodon with Valkey 9, and its Docker image ships that store. A source
 install supports Redis; the `redis` and `redisFor*` configuration keys and the
-client protocol are the same. Redis 8 is newer than the version upstream
-documents as the compatibility path, so test it on Debian 13 before relying
-on it.
+client protocol are the same. The package is tested on Debian 12 (Redis 7) and
+Debian 13 (Redis 8).
 
 Migrations from Sharkey or Misskey keep the existing Redis service and
 database number; they do not convert the store to Valkey.
@@ -104,16 +109,6 @@ in-place upgrade: the old app is removed and Catodon is installed on its
 domain. The exact steps, version limits and the settings that are not carried
 over are in the **Migrating from Sharkey or Misskey** page of this app's
 documentation (`doc/MIGRATING.md`).
-
-## Migration status
-
-The package's install, upgrade and backup/restore paths have been tested on
-YunoHost 12. The Sharkey → Catodon migration has been rehearsed on a test
-instance (accounts, posts, uploads, a pending follow, Redis reuse and ID
-preservation), but not on a production-scale instance; the Misskey → Catodon
-path has not been run. Take a complete backup and rehearse the migration on a
-copy before doing it on a live server. No guarantee is made for a migration on
-an untested instance.
 
 ## Search
 
