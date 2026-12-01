@@ -35,6 +35,10 @@ ynh_script_progression "Restoring system configurations related to $app..."
 ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 
 ynh_restore "/etc/systemd/system/$app.service"
+# The archived unit names the exact node directory, which may have been
+# garbage-collected or replaced by a newer 24.x when the nodejs resource was
+# restored (the manifest only pins the major version).
+ynh_config_add_systemd
 systemctl enable "$app.service" --quiet
 
 yunohost service add "$app" --description="Federated social platform" --log="/var/log/$app/$app.log"
