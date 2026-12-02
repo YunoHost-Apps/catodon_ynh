@@ -29,6 +29,12 @@ Upstream limits and caveats:
 - Drafts and scheduled posts, channels, chat, gallery, clips and play data do
   not come across. See
   <https://codefloe.com/catodon/catodon/src/branch/stable/docs/migrating-from-misskey.md>.
+  Misskey 2025.7 and later keep drafts and scheduled posts in a `note_draft`
+  table with the same name as Catodon's but a different layout. The package
+  renames the old table to `note_draft_misskey` before the migrations run, so
+  Catodon can create its own; the old rows stay in the database but Catodon
+  does not read them, and you can drop `note_draft_misskey` once you no longer
+  need them.
 
 **The domain must stay the same.** Catodon's URL is part of every account and
 federated object, and cannot be changed after the instance has started.
