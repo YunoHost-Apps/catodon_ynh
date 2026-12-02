@@ -19,7 +19,7 @@ userdoc = "https://codefloe.com/catodon/catodon/src/branch/stable/README.md"
 fund = "https://liberapay.com/Catodon"
 
 [integration]
-yunohost = ">= 12.1.38"
+yunohost = ">= 12.1.40"
 helpers_version = "2.1"
 architectures = ["amd64", "arm64"]
 multi_instance = true
