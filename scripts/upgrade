@@ -4,6 +4,7 @@
 # IMPORT GENERIC HELPERS
 #=================================================
 
+source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
@@ -33,6 +34,10 @@ ynh_setup_source --dest_dir="$install_dir/tossface-emojis" --source_id="tossface
 # BUILD APP
 #=================================================
 ynh_script_progression "Building $app... (this takes 15 to 30 minutes)"
+
+# An instance migrated from Misskey 2025.7 or later still carries Misskey's
+# note_draft table; Catodon 26.12.0 creates its own with the same name.
+ynh_catodon_rename_legacy_note_draft
 
 pushd "$install_dir"
     ynh_exec_as_app CI=true CYPRESS_INSTALL_BINARY=0 NODE_OPTIONS="--max-old-space-size=3072" pnpm install --frozen-lockfile --aggregate-output

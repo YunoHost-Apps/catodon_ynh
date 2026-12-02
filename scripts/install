@@ -4,6 +4,7 @@
 # IMPORT GENERIC HELPERS
 #=================================================
 
+source _common.sh
 source /usr/share/yunohost/helpers
 
 #=================================================
@@ -163,6 +164,8 @@ if [ "$migration" != "none" ]; then
     mkdir -p "$data_dir/files"
     cp -a "$migration_dir/files/." "$data_dir/files/"
     chown -R "$app:$app" "$data_dir"
+
+    ynh_catodon_rename_legacy_note_draft
 fi
 
 #=================================================
