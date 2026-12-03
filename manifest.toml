@@ -56,7 +56,7 @@ ram.runtime = "2G"
     help.en = "Required for a migration. Choose staged_only only if you cannot take a backup and accept that there is no automatic rollback."
     help.fr = "Obligatoire pour une migration. Choisissez staged_only uniquement si vous ne pouvez pas faire de sauvegarde et acceptez l’absence de retour arrière automatique."
     type = "select"
-    choices = [ "complete", "taged_only" ]
+    choices = [ "complete", "staged_only" ]
     default = "complete"
     visible = "migration != 'none'"
 
