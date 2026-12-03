@@ -47,7 +47,7 @@ ram.runtime = "2G"
     help.en = "Only choose this after staging the old database, uploads and configuration in /home/yunohost.app/catodon-migration, as described in the package documentation. A complete backup of the old app is required by default. The domain must be the one the old instance used."
     help.fr = "Ne choisissez ceci qu’après avoir préparé l’ancienne base de données, les fichiers et la configuration dans /home/yunohost.app/catodon-migration, comme décrit dans la documentation du paquet. Une sauvegarde complète de l’ancienne application est obligatoire par défaut. Le domaine doit être celui de l’ancienne instance."
     type = "select"
-    choices = { none = "No, fresh install", sharkey = "Import from Sharkey", misskey = "Import from Misskey" }
+    choices = [ "none", "sharkey", "misskey" ]
     default = "none"
 
     [install.migration_backup]
@@ -56,7 +56,7 @@ ram.runtime = "2G"
     help.en = "Required for a migration. Choose staged_only only if you cannot take a backup and accept that there is no automatic rollback."
     help.fr = "Obligatoire pour une migration. Choisissez staged_only uniquement si vous ne pouvez pas faire de sauvegarde et acceptez l’absence de retour arrière automatique."
     type = "select"
-    choices = { complete = "Yes, complete backup", staged_only = "No backup: staged data only" }
+    choices = [ "complete", "taged_only" ]
     default = "complete"
     visible = "migration != 'none'"
 
