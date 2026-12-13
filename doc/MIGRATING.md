@@ -19,10 +19,8 @@ sudo yunohost app info "$OLD" | grep -i version
 
 Upstream limits and caveats:
 
-- Misskey up to **2026.10.0** may be migrated. Do not migrate from a newer
-  Misskey until upstream names it. At the time of writing the YunoHost Misskey
-  package ships **2026.11.1**, which is newer than that; if you are on it, wait
-  for upstream to support it, or restore an older Misskey backup first. The
+- Misskey up to **2026.11.1** may be migrated, with Catodon **26.12.1** or
+  later. Do not migrate from a newer Misskey until upstream names it. The
   installer checks the staged `manifest.toml` and refuses a newer Misskey.
 - Sharkey installations are migrated directly; there is no need to pass
   through Misskey. The YunoHost Sharkey package ships 2025.4.7.

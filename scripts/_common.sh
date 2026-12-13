@@ -7,6 +7,9 @@
 # guard, so the migration would stop with "relation note_draft already
 # exists". Catodon does not read those rows, so keep them under another name
 # instead of dropping them, and let the migration create its own table.
+# Catodon 26.12.1 does the same rename in the migration itself; doing it here
+# first also covers a retry where a previous attempt already left a
+# note_draft_misskey table behind.
 ynh_catodon_rename_legacy_note_draft() {
     ynh_psql_db_shell <<'SQL'
 DO $$
