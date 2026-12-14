@@ -64,13 +64,14 @@ PY
         *) ynh_die "Unsupported ID generation method '${old_id}' in $migration_dir/default.yml." ;;
     esac
 
-    # Upstream supports Misskey up to 2026.10.0. Refuse a newer one rather than
-    # risk a schema collision half-way through the migration.
+    # Upstream supports Misskey up to 2026.11.1 since Catodon 26.12.1. Refuse a
+    # newer one rather than risk a schema collision half-way through the
+    # migration.
     if [ "$migration" = "misskey" ] && [ -f "$migration_dir/manifest.toml" ]; then
         old_version=$(sed -nE 's/^version = "([^"]+)".*/\1/p' "$migration_dir/manifest.toml" | head -n1)
         old_version="${old_version%%~ynh*}"
-        if [ -n "$old_version" ] && dpkg --compare-versions "$old_version" gt "2026.10.0"; then
-            ynh_die "Misskey ${old_version} is newer than the version Catodon currently supports (2026.10.0). Wait for Catodon to support it, or restore an older Misskey backup first."
+        if [ -n "$old_version" ] && dpkg --compare-versions "$old_version" gt "2026.11.1"; then
+            ynh_die "Misskey ${old_version} is newer than the version Catodon currently supports (2026.11.1). Wait for Catodon to support it, or restore an older Misskey backup first."
         fi
     fi
 
